@@ -1,0 +1,103 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Conversación inicial',
+    description: 'Nos conocemos, entiendo tu visión y juntos definimos el concepto, la estética y los detalles logísticos de la sesión.',
+  },
+  {
+    number: '02',
+    title: 'Sesión fotográfica',
+    description: 'El día de la sesión me encargo de todo: dirección, iluminación y captura. Tu única tarea es disfrutar el proceso.',
+  },
+  {
+    number: '03',
+    title: 'Entrega y selección',
+    description: 'Recibes una galería privada con todas las imágenes editadas. Seleccionas tus favoritas y las entrego en alta resolución.',
+  },
+];
+---
+
+<section class="process section">
+  <div class="container">
+    <p class="section-title">Proceso</p>
+    <h2 class="section-heading">Cómo trabajo</h2>
+    <div class="divider"></div>
+
+    <div class="process__timeline">
+      {steps.map((step, i) => (
+        <div class="process__step">
+          <span class="process__number">{step.number}</span>
+          <div class="process__content">
+            <h3 class="process__title">{step.title}</h3>
+            <p class="process__desc">{step.description}</p>
+          </div>
+          {i < steps.length - 1 && <div class="process__line" />}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .process__timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .process__step {
+    position: relative;
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  .process__number {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--highlight);
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .process__title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .process__desc {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  .process__line {
+    display: none;
+  }
+
+  /* Connecting line between steps */
+  .process__timeline::before {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    left: calc(33.33% - 1rem);
+    right: calc(33.33% - 1rem);
+    height: 1px;
+    background: var(--highlight);
+  }
+
+  @media (max-width: 768px) {
+    .process__timeline {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .process__timeline::before { display: none; }
+    .process__step { text-align: left; display: flex; gap: 1.5rem; padding: 0; }
+    .process__number { font-size: 2rem; margin-bottom: 0; flex-shrink: 0; }
+  }
+</style>

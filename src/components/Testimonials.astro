@@ -1,0 +1,87 @@
+---
+const testimonials = [
+  {
+    text: 'Alejandro tiene un don para capturar emociones que ni siquiera sabías que estabas sintiendo. Las fotos de nuestra boda son un tesoro que revivimos cada día.',
+    author: 'María & Carlos Fernández',
+    role: 'Boda en Pachacamac',
+  },
+  {
+    text: 'Profesional, creativo y con una sensibilidad única. La sesión corporativa superó todas nuestras expectativas. Las imágenes elevaron completamente nuestra marca.',
+    author: 'Lucía Mendoza',
+    role: 'Directora de Marketing, BCP',
+  },
+  {
+    text: 'Trabajar con Alejandro fue una experiencia transformadora. Su dirección durante la sesión editorial me hizo sentir completamente segura y los resultados fueron extraordinarios.',
+    author: 'Valentina Ríos',
+    role: 'Modelo y actriz',
+  },
+];
+---
+
+<section class="testimonials section">
+  <div class="container">
+    <p class="section-title" style="text-align: center;">Testimonios</p>
+    <h2 class="section-heading" style="text-align: center;">Lo que dicen mis clientes</h2>
+
+    <div class="testimonials__grid">
+      {testimonials.map(t => (
+        <div class="testimonial">
+          <blockquote class="testimonial__text">
+            &ldquo;{t.text}&rdquo;
+          </blockquote>
+          <div class="testimonial__author">
+            <span class="testimonial__name">{t.author}</span>
+            <span class="testimonial__role">{t.role}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial {
+    padding: 2.5rem;
+    border: 1px solid var(--highlight);
+  }
+
+  .testimonial__text {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 2rem;
+  }
+
+  .testimonial__author {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--highlight);
+  }
+
+  .testimonial__name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .testimonial__role {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    margin-top: 0.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .testimonials__grid { grid-template-columns: 1fr; }
+  }
+</style>

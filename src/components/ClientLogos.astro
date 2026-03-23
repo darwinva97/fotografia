@@ -1,0 +1,50 @@
+---
+const clients = ['Vogue', 'GQ', 'El Comercio', 'RPP', 'Plaza Vea', 'BCP', 'Marriott'];
+---
+
+<section class="clients section">
+  <div class="container">
+    <p class="section-title" style="text-align: center;">Clientes y publicaciones</p>
+
+    <div class="clients__row">
+      {clients.map(client => (
+        <span class="clients__name">{client}</span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .clients {
+    padding: 4rem 0;
+    border-top: 1px solid var(--highlight);
+    border-bottom: 1px solid var(--highlight);
+  }
+
+  .clients__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+
+  .clients__name {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+  }
+
+  .clients__name:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 768px) {
+    .clients__row { gap: 1.5rem 2rem; }
+    .clients__name { font-size: 1.1rem; }
+  }
+</style>

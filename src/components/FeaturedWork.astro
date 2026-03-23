@@ -1,0 +1,121 @@
+---
+const works = [
+  { src: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80', title: 'Mirada Interior', category: 'Retrato', span: 'tall' },
+  { src: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80', title: 'Amanecer en los Andes', category: 'Paisaje', span: 'wide' },
+  { src: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80', title: 'Lima Nocturna', category: 'Urbano', span: '' },
+  { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80', title: 'El Gran Día', category: 'Boda', span: 'tall' },
+  { src: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&q=80', title: 'Pasarela Lima', category: 'Editorial', span: '' },
+  { src: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80', title: 'Luz Natural', category: 'Retrato', span: 'wide' },
+  { src: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80', title: 'Valle Sagrado', category: 'Paisaje', span: '' },
+  { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80', title: 'Promesas', category: 'Boda', span: '' },
+];
+---
+
+<section class="featured section" id="portafolio">
+  <div class="container">
+    <p class="section-title">Portafolio</p>
+    <h2 class="section-heading">Trabajo Seleccionado</h2>
+    <div class="divider"></div>
+
+    <div class="masonry">
+      {works.map(work => (
+        <div class={`masonry__item ${work.span ? `masonry__item--${work.span}` : ''}`}>
+          <img src={work.src} alt={work.title} loading="lazy" />
+          <div class="masonry__overlay">
+            <span class="masonry__category">{work.category}</span>
+            <h3 class="masonry__title">{work.title}</h3>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="featured__cta">
+      <a href="/portfolio" class="btn">Ver portafolio completo</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 3rem;
+  }
+
+  .masonry__item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 280px;
+  }
+
+  .masonry__item--tall {
+    grid-row: span 2;
+  }
+
+  .masonry__item--wide {
+    grid-column: span 2;
+  }
+
+  .masonry__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .masonry__item:hover img {
+    transform: scale(1.03);
+  }
+
+  .masonry__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 10, 10, 0.7) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .masonry__item:hover .masonry__overlay {
+    opacity: 1;
+  }
+
+  .masonry__category {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 250, 0.7);
+    margin-bottom: 0.5rem;
+  }
+
+  .masonry__title {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: 1.3rem;
+    color: var(--bg);
+  }
+
+  .featured__cta {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 768px) {
+    .masonry {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .masonry__item { min-height: 200px; }
+    .masonry__item--wide { grid-column: span 1; }
+    .masonry__overlay { opacity: 1; }
+  }
+
+  @media (max-width: 480px) {
+    .masonry { grid-template-columns: 1fr; }
+    .masonry__item--tall { grid-row: span 1; }
+  }
+</style>

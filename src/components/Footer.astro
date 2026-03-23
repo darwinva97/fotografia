@@ -1,0 +1,90 @@
+---
+const socials = [
+  { label: 'Instagram', href: 'https://instagram.com/alejandrovega.foto' },
+  { label: 'Behance', href: 'https://behance.net/alejandrovega' },
+  { label: '500px', href: 'https://500px.com/alejandrovega' },
+];
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__logo">LUZ & SOMBRA</span>
+        <p class="footer__location">Lima, Peru</p>
+      </div>
+
+      <div class="footer__social">
+        {socials.map(s => (
+          <a href={s.href} target="_blank" rel="noopener noreferrer" class="footer__social-link">
+            {s.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; 2026 Alejandro Vega &mdash; Luz &amp; Sombra</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--highlight);
+    padding: 3rem 0 2rem;
+  }
+
+  .footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+  }
+
+  .footer__logo {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: 0.95rem;
+    letter-spacing: 0.35em;
+  }
+
+  .footer__location {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .footer__social {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer__social-link {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  .footer__social-link:hover {
+    color: var(--primary);
+    opacity: 1;
+  }
+
+  .footer__bottom {
+    border-top: 1px solid var(--highlight);
+    padding-top: 1.5rem;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 768px) {
+    .footer__top {
+      flex-direction: column;
+      gap: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,142 @@
+---
+const services = [
+  {
+    icon: '📸',
+    title: 'Sesiones de Retrato',
+    price: 'desde S/ 350',
+    description: 'Retratos que capturan tu esencia. Sesiones en estudio o en exteriores, con dirección de arte y retoque profesional.',
+    includes: ['1-2 horas de sesión', '20 fotos editadas', 'Galería privada online', 'Cambio de vestuario incluido'],
+  },
+  {
+    icon: '💒',
+    title: 'Bodas y Eventos',
+    price: 'desde S/ 2,500',
+    description: 'Documentación completa de tu día especial. Desde los preparativos hasta la última canción, cada momento preservado.',
+    includes: ['Cobertura de 8+ horas', '300+ fotos editadas', 'Álbum premium 30x30cm', 'Sesión pre-boda incluida'],
+  },
+  {
+    icon: '🏢',
+    title: 'Fotografía Corporativa',
+    price: 'desde S/ 800',
+    description: 'Imágenes profesionales para tu marca. Headshots ejecutivos, espacios de trabajo y fotografía de producto.',
+    includes: ['Sesión en tus instalaciones', '30 fotos editadas', 'Uso comercial ilimitado', 'Entrega en 48 horas'],
+  },
+  {
+    icon: '📰',
+    title: 'Editorial y Moda',
+    price: 'cotización personalizada',
+    description: 'Producción editorial completa para revistas, lookbooks y campañas. Colaboración con estilistas y directores de arte.',
+    includes: ['Concepto y dirección creativa', 'Equipo de producción', 'Retoque editorial avanzado', 'Archivos print-ready'],
+  },
+];
+---
+
+<section class="services section" id="servicios">
+  <div class="container">
+    <p class="section-title">Servicios</p>
+    <h2 class="section-heading">Lo que ofrezco</h2>
+    <div class="divider"></div>
+
+    <div class="services__grid">
+      {services.map(service => (
+        <div class="service-card">
+          <span class="service-card__icon">{service.icon}</span>
+          <h3 class="service-card__title">{service.title}</h3>
+          <p class="service-card__price">{service.price}</p>
+          <p class="service-card__desc">{service.description}</p>
+          <ul class="service-card__list">
+            {service.includes.map(item => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <a href="#contacto" class="btn">Consultar</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--highlight);
+    transition: border-color 0.3s ease;
+  }
+
+  .service-card:hover {
+    border-color: var(--accent);
+  }
+
+  .service-card__icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card__title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-card__price {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--highlight);
+  }
+
+  .service-card__desc {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card__list {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .service-card__list li {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    padding: 0.4rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .service-card__list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  .service-card .btn {
+    width: 100%;
+    text-align: center;
+    font-size: 0.7rem;
+    padding: 0.7rem;
+  }
+
+  @media (max-width: 1024px) {
+    .services__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .services__grid { grid-template-columns: 1fr; }
+  }
+</style>

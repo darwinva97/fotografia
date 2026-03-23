@@ -1,0 +1,312 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const categories = ['Todo', 'Retrato', 'Paisaje', 'Bodas', 'Corporativo', 'Editorial'];
+
+const photos = [
+  { src: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80', title: 'Mirada Interior', category: 'Retrato', span: 'tall' },
+  { src: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80', title: 'Amanecer en los Andes', category: 'Paisaje', span: 'wide' },
+  { src: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80', title: 'Lima Nocturna', category: 'Corporativo', span: '' },
+  { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80', title: 'El Gran Día', category: 'Bodas', span: 'tall' },
+  { src: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&q=80', title: 'Pasarela Lima', category: 'Editorial', span: '' },
+  { src: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80', title: 'Luz Natural', category: 'Retrato', span: 'wide' },
+  { src: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80', title: 'Valle Sagrado', category: 'Paisaje', span: '' },
+  { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80', title: 'Promesas', category: 'Bodas', span: '' },
+  { src: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=80', title: 'Elegancia', category: 'Editorial', span: 'tall' },
+  { src: 'https://images.unsplash.com/photo-1560472355-536de3962603?w=800&q=80', title: 'Ejecutivos BCP', category: 'Corporativo', span: '' },
+  { src: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800&q=80', title: 'Costa Peruana', category: 'Paisaje', span: 'wide' },
+  { src: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=800&q=80', title: 'Serenidad', category: 'Retrato', span: '' },
+  { src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80', title: 'Ceremonia al Atardecer', category: 'Bodas', span: '' },
+  { src: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80', title: 'Alta Moda', category: 'Editorial', span: 'tall' },
+];
+---
+
+<Page title="Portafolio — Luz & Sombra | Alejandro Vega">
+  <section class="portfolio-page">
+    <div class="container">
+      <div class="portfolio-page__header">
+        <h1>Portafolio</h1>
+        <p class="portfolio-page__subtitle">Una selección de mi trabajo a lo largo de los años</p>
+      </div>
+
+      <div class="portfolio-page__filters" id="filters">
+        {categories.map((cat, i) => (
+          <button
+            class={`filter-btn ${i === 0 ? 'filter-btn--active' : ''}`}
+            data-filter={cat.toLowerCase()}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid">
+        {photos.map(photo => (
+          <div
+            class={`portfolio-grid__item ${photo.span ? `portfolio-grid__item--${photo.span}` : ''}`}
+            data-category={photo.category.toLowerCase()}
+          >
+            <img src={photo.src} alt={photo.title} loading="lazy" />
+            <div class="portfolio-grid__overlay">
+              <span class="portfolio-grid__category">{photo.category}</span>
+              <h3 class="portfolio-grid__title">{photo.title}</h3>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Cerrar">&times;</button>
+    <img class="lightbox__image" id="lightboxImage" src="" alt="" />
+    <div class="lightbox__info">
+      <h3 class="lightbox__title" id="lightboxTitle"></h3>
+      <span class="lightbox__category" id="lightboxCategory"></span>
+    </div>
+  </div>
+</Page>
+
+<style>
+  .portfolio-page {
+    padding-top: 120px;
+    padding-bottom: 6rem;
+  }
+
+  .portfolio-page__header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .portfolio-page__header h1 {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .portfolio-page__subtitle {
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  .portfolio-page__filters {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: var(--font-body);
+    background: none;
+  }
+
+  .filter-btn:hover,
+  .filter-btn--active {
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .portfolio-grid__item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 300px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .portfolio-grid__item.hidden {
+    display: none;
+  }
+
+  .portfolio-grid__item--tall { grid-row: span 2; }
+  .portfolio-grid__item--wide { grid-column: span 2; }
+
+  .portfolio-grid__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .portfolio-grid__item:hover img {
+    transform: scale(1.03);
+  }
+
+  .portfolio-grid__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 10, 10, 0.7) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .portfolio-grid__item:hover .portfolio-grid__overlay {
+    opacity: 1;
+  }
+
+  .portfolio-grid__category {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 250, 0.7);
+    margin-bottom: 0.5rem;
+  }
+
+  .portfolio-grid__title {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: 1.3rem;
+    color: var(--bg);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(10, 10, 10, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: 2rem;
+  }
+
+  .lightbox.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 2rem;
+    color: var(--bg);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-weight: 300;
+  }
+
+  .lightbox__image {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+  }
+
+  .lightbox__info {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--bg);
+  }
+
+  .lightbox__title {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: 1.3rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .lightbox__category {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 250, 0.5);
+  }
+
+  @media (max-width: 768px) {
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid__item { min-height: 200px; }
+    .portfolio-grid__item--wide { grid-column: span 1; }
+    .portfolio-grid__overlay { opacity: 1; }
+  }
+
+  @media (max-width: 480px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-grid__item--tall { grid-row: span 1; }
+  }
+</style>
+
+<script>
+  // Filter functionality
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.portfolio-grid__item');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('filter-btn--active'));
+      btn.classList.add('filter-btn--active');
+
+      const filter = btn.dataset.filter;
+      items.forEach(item => {
+        const el = item as HTMLElement;
+        if (filter === 'todo' || el.dataset.category === filter) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightboxImage') as HTMLImageElement;
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxCategory = document.getElementById('lightboxCategory');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+      const img = item.querySelector('img') as HTMLImageElement;
+      const title = item.querySelector('.portfolio-grid__title')?.textContent || '';
+      const category = item.querySelector('.portfolio-grid__category')?.textContent || '';
+
+      if (lightboxImage) lightboxImage.src = img.src.replace('w=800', 'w=1600');
+      if (lightboxImage) lightboxImage.alt = title;
+      if (lightboxTitle) lightboxTitle.textContent = title;
+      if (lightboxCategory) lightboxCategory.textContent = category;
+      lightbox?.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  lightboxClose?.addEventListener('click', () => {
+    lightbox?.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+</script>

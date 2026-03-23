@@ -1,0 +1,168 @@
+<section class="contact section" id="contacto">
+  <div class="container">
+    <div class="contact__grid">
+      <div class="contact__info">
+        <p class="section-title">Contacto</p>
+        <h2 class="section-heading">Trabajemos juntos</h2>
+        <div class="divider"></div>
+
+        <p class="contact__text">
+          Me encantaría conocer tu proyecto. Cuéntame qué tienes en mente y
+          agendemos una conversación sin compromiso.
+        </p>
+
+        <div class="contact__details">
+          <div class="contact__detail">
+            <span class="contact__label">Email</span>
+            <a href="mailto:hola@luzysombra.pe">hola@luzysombra.pe</a>
+          </div>
+          <div class="contact__detail">
+            <span class="contact__label">Teléfono</span>
+            <a href="tel:+51987654321">+51 987 654 321</a>
+          </div>
+          <div class="contact__detail">
+            <span class="contact__label">Estudio</span>
+            <span>Barranco, Lima</span>
+          </div>
+        </div>
+
+        <p class="contact__alt">
+          También puedes escribirme a <a href="mailto:hola@luzysombra.pe"><strong>hola@luzysombra.pe</strong></a>
+        </p>
+      </div>
+
+      <form class="contact__form" action="#" method="POST">
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="tu@email.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="tipo">Tipo de sesión</label>
+          <select id="tipo" name="tipo" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="retrato">Sesión de Retrato</option>
+            <option value="boda">Boda o Evento</option>
+            <option value="corporativa">Fotografía Corporativa</option>
+            <option value="editorial">Editorial y Moda</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha">Fecha tentativa</label>
+          <input type="date" id="fecha" name="fecha" />
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntame sobre tu proyecto..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--filled" style="width: 100%; text-align: center;">
+          Enviar mensaje
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+
+  .contact__text {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact__details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .contact__label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .contact__detail a,
+  .contact__detail span {
+    font-size: 0.9rem;
+  }
+
+  .contact__alt {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--highlight);
+  }
+
+  .contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--highlight);
+    background: transparent;
+    font-size: 0.85rem;
+    color: var(--text);
+    transition: border-color 0.3s ease;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+  }
+
+  @media (max-width: 768px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+</style>

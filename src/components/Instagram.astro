@@ -1,0 +1,90 @@
+---
+const photos = [
+  'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&q=80',
+  'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&q=80',
+  'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400&q=80',
+  'https://images.unsplash.com/photo-1533105079780-92b9be482077?w=400&q=80',
+  'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400&q=80',
+  'https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=400&q=80',
+];
+---
+
+<section class="instagram section">
+  <div class="container">
+    <div class="instagram__header">
+      <div>
+        <p class="section-title">Instagram</p>
+        <h2 class="section-heading">Sígueme en Instagram</h2>
+      </div>
+      <div class="instagram__info">
+        <a href="https://instagram.com/alejandrovega.foto" target="_blank" rel="noopener noreferrer" class="instagram__handle">
+          @alejandrovega.foto
+        </a>
+        <span class="instagram__followers">15.8K seguidores</span>
+      </div>
+    </div>
+
+    <div class="instagram__grid">
+      {photos.map((src, i) => (
+        <a href="https://instagram.com/alejandrovega.foto" target="_blank" rel="noopener noreferrer" class="instagram__item">
+          <img src={src} alt={`Instagram foto ${i + 1}`} loading="lazy" />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .instagram__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+  }
+
+  .instagram__info {
+    text-align: right;
+  }
+
+  .instagram__handle {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+
+  .instagram__followers {
+    font-size: 0.75rem;
+    color: var(--text-light);
+  }
+
+  .instagram__grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.4rem;
+  }
+
+  .instagram__item {
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+
+  .instagram__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
+    filter: grayscale(30%);
+  }
+
+  .instagram__item:hover img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+  }
+
+  @media (max-width: 768px) {
+    .instagram__header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .instagram__info { text-align: left; }
+    .instagram__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
